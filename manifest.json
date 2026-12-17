@@ -9,19 +9,19 @@
   "theme_color": "#176b4a",
   "icons": [
     {
-      "src": "icon-192-trevo2.png",
+      "src": "icon-192-trevo3.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-trevo2.png",
+      "src": "icon-512-trevo3.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512-trevo2.png",
+      "src": "icon-maskable-512-trevo3.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
