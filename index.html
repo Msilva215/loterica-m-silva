@@ -681,6 +681,21 @@ html[data-fs="2"] body{zoom:1.25}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.55;background-image:radial-gradient(3px 3px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 130px 90px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 240px 50px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70px 160px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 300px 180px,#fff 50%,transparent 51%);background-size:340px 260px;animation:neve 9s linear infinite}
 @keyframes neve{to{background-position:40px 260px,40px 260px,40px 260px,40px 260px,40px 260px}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* Natal extras */
+#luzes{position:fixed;top:0;left:0;right:0;height:14px;z-index:9999;pointer-events:none;display:flex;justify-content:space-around}
+#luzes i{width:9px;height:9px;border-radius:50%;margin-top:2px;animation:pisca 1.1s infinite alternate}
+#luzes i:nth-child(4n+1){background:#ff3b30;box-shadow:0 0 10px #ff3b30}
+#luzes i:nth-child(4n+2){background:#ffd60a;box-shadow:0 0 10px #ffd60a;animation-delay:.3s}
+#luzes i:nth-child(4n+3){background:#30d158;box-shadow:0 0 10px #30d158;animation-delay:.6s}
+#luzes i:nth-child(4n){background:#64d2ff;box-shadow:0 0 10px #64d2ff;animation-delay:.9s}
+@keyframes pisca{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#luzes i{animation:none}}
+#instBig{background:linear-gradient(135deg,#c81e1e,#e63946)!important;color:#fff!important;border:2px solid #ffd60a!important}
+#natalAviso{margin:12px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(200,30,30,.92),rgba(23,107,74,.92));color:#fff;text-align:center;font-weight:700;backdrop-filter:blur(10px)}
+#natalAviso small{display:block;font-weight:500;margin-top:4px}
+#boasFestas{display:block;margin:10px auto 0;padding:10px 18px;border-radius:999px;border:2px solid #ffd60a;background:#176b4a;color:#fff;font-weight:800}
+img[src="icon-192-natal.png"]{border-radius:50%;box-shadow:0 0 0 4px #176b4a,0 0 0 7px #c81e1e,0 0 14px rgba(255,214,10,.8)}
 </style>
 </head>
 <body>
@@ -1268,5 +1283,12 @@ apply();document.addEventListener('DOMContentLoaded',apply);
 var btn=document.getElementById('fsBtn');if(btn)btn.addEventListener('click',function(){lv=(lv+1)%3;try{localStorage.setItem('msilva-fs',String(lv))}catch(e){}apply()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();</script>
+
+<script>
+(function(){var l=document.createElement('div');l.id='luzes';for(var i=0;i<28;i++)l.appendChild(document.createElement('i'));document.body.appendChild(l);
+var a=document.createElement('div');a.id='natalAviso';a.innerHTML='🎄 Horário de fim de ano<small>Confira os horários de Natal e Ano Novo no WhatsApp antes de vir — em feriados pode mudar.</small><button id="boasFestas" type="button">Compartilhar boas festas 🎅</button>';
+var main=document.querySelector('main')||document.body;main.insertBefore(a,main.firstChild);
+document.getElementById('boasFestas').onclick=function(){var t='🎄 Boas festas! A Lotérica M. Silva deseja um Feliz Natal e um próspero Ano Novo! 🎅✨ Resultados e horários no site: https://lotericamsilva.com.br';if(navigator.share){navigator.share({text:t})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}};})();
+</script>
 </body>
 </html>
