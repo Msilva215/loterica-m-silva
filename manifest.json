@@ -2,8 +2,8 @@
   "name": "Lotérica M. Silva",
   "short_name": "M. Silva",
   "lang": "pt-BR",
-  "start_url": ".",
-  "scope": ".",
+  "start_url": "index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4efe3",
   "theme_color": "#176b4a",
@@ -26,5 +26,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "index.html"
 }
