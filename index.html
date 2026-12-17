@@ -449,6 +449,233 @@ html[data-fs="2"] body{zoom:1.25}
 .inst-hero button:active{transform:scale(.95)}
 @media (max-width:430px){.inst-hero{gap:11px;padding:12px}.inst-hero img{width:46px;height:46px;border-radius:13px}.inst-hero .ih-tx b{font-size:15px}.inst-hero .ih-tx span{font-size:12px}.inst-hero button{padding:0 15px;font-size:14px}}
 @media (min-width:800px){.inst-hero{max-width:640px;padding:16px 18px}.inst-hero .ih-tx b{font-size:18px}.inst-hero button{min-height:52px;padding:0 26px;font-size:16px}}
+
+/* ===== LIQUID GLASS v3: transparente, com refração e luz nas bordas ===== */
+:root{
+  /* AJUSTES RÁPIDOS: aumente o blur ou a tinta se algum texto ficar difícil de ler */
+  --lg-blur-px:6px;
+  --lg-tint:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(255,255,255,.12));
+  --lg-tint-sheet:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14) 50%,rgba(255,255,255,.26));
+  --lg-rim:rgba(255,255,255,.95);--lg-line:rgba(255,255,255,.55);
+  --lg-sh:0 14px 34px rgba(4,30,20,.22),0 2px 8px rgba(4,30,20,.1);
+  --lg-edge:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1.5px 1px var(--lg-rim),inset 0 -2.5px 5px rgba(255,255,255,.4),inset 2px 0 4px rgba(255,255,255,.22),inset -2px 0 4px rgba(255,255,255,.22),inset 0 0 26px rgba(255,255,255,.1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --lg-tint:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.015) 45%,rgba(255,255,255,.07));
+  --lg-tint-sheet:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 50%,rgba(255,255,255,.12));
+  --lg-rim:rgba(255,255,255,.6);--lg-line:rgba(255,255,255,.26);
+  --lg-sh:0 16px 38px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3);
+  --lg-edge:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1.5px 1px var(--lg-rim),inset 0 -2px 5px rgba(255,255,255,.14),inset 0 0 24px rgba(255,255,255,.05)}}
+:root[data-theme="dark"]{
+  --lg-tint:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.015) 45%,rgba(255,255,255,.07));
+  --lg-tint-sheet:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 50%,rgba(255,255,255,.12));
+  --lg-rim:rgba(255,255,255,.6);--lg-line:rgba(255,255,255,.26);
+  --lg-sh:0 16px 38px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3);
+  --lg-edge:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1.5px 1px var(--lg-rim),inset 0 -2px 5px rgba(255,255,255,.14),inset 0 0 24px rgba(255,255,255,.05)}
+
+.mp,.pl,.dk button.ask,.cmp,.sheet{
+  background:var(--lg-tint)!important;
+  -webkit-backdrop-filter:blur(var(--lg-blur-px)) saturate(210%) brightness(1.08) contrast(1.04)!important;
+  backdrop-filter:blur(var(--lg-blur-px)) saturate(210%) brightness(1.08) contrast(1.04)!important;
+  border:1px solid var(--lg-line)!important;
+  box-shadow:var(--lg-edge),var(--lg-sh)!important}
+.sheet{background:var(--lg-tint-sheet)!important;-webkit-backdrop-filter:blur(14px) saturate(200%) brightness(1.06)!important;backdrop-filter:blur(14px) saturate(200%) brightness(1.06)!important;border-bottom:0!important}
+.cmp{border-radius:0!important;border-width:1px 0 0!important;box-shadow:inset 0 1.5px 1px var(--lg-rim)!important;-webkit-backdrop-filter:blur(10px) saturate(200%)!important;backdrop-filter:blur(10px) saturate(200%)!important}
+
+/* reflexo curvo: só uma faixa fina de luz no topo */
+.pl::after,.mp::after,.dk button.ask::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 30% -10%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%);opacity:.55}
+.dk button.ask{position:relative;overflow:hidden}
+
+@media (max-width:799px){
+  .pl{border-radius:99px!important}
+  .dk .pl button{border-radius:99px;transition:background .3s,box-shadow .3s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+  .dk .pl button.on{background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.18));box-shadow:inset 0 1.5px 1px var(--lg-rim),inset 0 -1px 3px rgba(255,255,255,.4),0 4px 12px rgba(4,30,20,.16)}
+  .dk .pl button:active{transform:scale(.92)}
+}
+@media (min-width:800px){
+  .dk{background:var(--lg-tint)!important;-webkit-backdrop-filter:blur(var(--lg-blur-px)) saturate(210%) brightness(1.08)!important;backdrop-filter:blur(var(--lg-blur-px)) saturate(210%) brightness(1.08)!important;
+    border:1px solid var(--lg-line)!important;box-shadow:var(--lg-edge),var(--lg-sh)!important}
+  .pl::after{display:none}
+}
+
+/* refração (distorce o que está atrás da borda): Chrome/Android/PC. O iPhone não suporta e usa só o blur. */
+@supports not (-webkit-touch-callout:none){
+  .mp,.pl,.dk button.ask{-webkit-backdrop-filter:blur(var(--lg-blur-px)) saturate(210%) brightness(1.08) url(#lgd)!important;backdrop-filter:blur(var(--lg-blur-px)) saturate(210%) brightness(1.08) url(#lgd)!important}
+}
+
+.toast{background:rgba(10,32,24,.42)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);
+  border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 14px 34px rgba(4,30,20,.4)}
+.scrim{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mp,.pl,.dk button.ask,.cmp,.sheet,.toast{background:color-mix(in srgb,var(--sf,#fff) 94%,transparent)!important}}
+@media (prefers-reduced-transparency:reduce){
+  .mp,.pl,.dk button.ask,.cmp,.sheet,.dk{background:color-mix(in srgb,var(--sf,#fff) 96%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* iPhone/iPad (Safari): sem refração na web, então blur mínimo + mais cor e luz para parecer vidro claro */
+@supports (-webkit-touch-callout:none){
+  :root{--lg-blur-px:2px}
+  .mp,.pl,.dk button.ask{
+    background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.01) 45%,rgba(255,255,255,.08))!important;
+    -webkit-backdrop-filter:blur(2px) saturate(240%) brightness(1.12) contrast(1.06)!important;
+    backdrop-filter:blur(2px) saturate(240%) brightness(1.12) contrast(1.06)!important}
+  .sheet{-webkit-backdrop-filter:blur(8px) saturate(230%) brightness(1.08)!important;backdrop-filter:blur(8px) saturate(230%) brightness(1.08)!important}
+}
+
+/* ===== LIQUID GLASS v4: vidro em tudo (pedido do João, 17/12/2026) =====
+   Superfícies translúcidas sobre o papel de parede, blur moderado,
+   borda clara, brilho especular no topo e reflexo interno.
+   Texto mantém --ink/--muted: a tinta do vidro é clara o bastante
+   (claro) / escura o bastante (escuro) para não perder contraste. */
+:root{
+  --lg4-surface:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.38) 46%,rgba(255,255,255,.55));
+  --lg4-surface-soft:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.3) 50%,rgba(255,255,255,.46));
+  --lg4-line:rgba(255,255,255,.75);
+  --lg4-rim:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1.5px 3px rgba(255,255,255,.35),inset 1px 0 2px rgba(255,255,255,.3),inset -1px 0 2px rgba(255,255,255,.3),inset 0 0 28px rgba(255,255,255,.14);
+  --lg4-shadow:0 14px 34px rgba(10,45,32,.16),0 2px 8px rgba(10,45,32,.08);
+  --lg4-blur:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --lg4-surface:linear-gradient(150deg,rgba(38,58,48,.62),rgba(20,36,28,.5) 46%,rgba(34,54,44,.58));
+  --lg4-surface-soft:linear-gradient(150deg,rgba(42,62,52,.52),rgba(22,38,30,.42) 50%,rgba(38,58,48,.5));
+  --lg4-line:rgba(255,255,255,.28);
+  --lg4-rim:inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -1.5px 3px rgba(255,255,255,.1),inset 1px 0 2px rgba(255,255,255,.12),inset -1px 0 2px rgba(255,255,255,.12),inset 0 0 28px rgba(255,255,255,.05);
+  --lg4-shadow:0 16px 38px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);
+}}
+:root[data-theme="dark"]{
+  --lg4-surface:linear-gradient(150deg,rgba(38,58,48,.62),rgba(20,36,28,.5) 46%,rgba(34,54,44,.58));
+  --lg4-surface-soft:linear-gradient(150deg,rgba(42,62,52,.52),rgba(22,38,30,.42) 50%,rgba(38,58,48,.5));
+  --lg4-line:rgba(255,255,255,.28);
+  --lg4-rim:inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -1.5px 3px rgba(255,255,255,.1),inset 1px 0 2px rgba(255,255,255,.12),inset -1px 0 2px rgba(255,255,255,.12),inset 0 0 28px rgba(255,255,255,.05);
+  --lg4-shadow:0 16px 38px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);
+}
+
+/* Cards e seções: resultados, serviços, horários, conferência, ferramentas */
+.card,.ban,.mk,.chk,.tool,.sr,.hrs,.qs,.hol p,.lem button,.qf,.stale,.lkw{
+  background:var(--lg4-surface)!important;
+  -webkit-backdrop-filter:blur(var(--lg4-blur)) saturate(185%) brightness(1.06);
+  backdrop-filter:blur(var(--lg4-blur)) saturate(185%) brightness(1.06);
+  border:1px solid var(--lg4-line)!important;
+  box-shadow:var(--lg4-rim),var(--lg4-shadow)!important;
+  color:var(--ink)!important;
+}
+/* brilho especular curvo no topo de cada superfície (só luz, sem cobrir texto) */
+.card::after,.ban::after,.mk::after,.chk::after,.tool::after,.sr::after,.hrs::after,.qs::after,.inst-hero::after{
+  content:"";display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(130% 62% at 28% -12%,rgba(255,255,255,.5),rgba(255,255,255,0) 56%);
+  opacity:.5;
+}
+.card,.ban,.mk,.chk,.tool,.sr,.hrs,.qs,.inst-hero{position:relative;overflow:hidden}
+.card::before,.ban::before,.mk::before,.chk::before,.tool::before,.sr::before,.hrs::before,.qs::before{display:none!important}
+/* conteúdo acima do brilho */
+.card>*,.ban>*,.mk>*,.chk>*,.tool>*,.sr>*,.hrs>*,.qs>*,.inst-hero>*{position:relative;z-index:1}
+
+/* Bloco "Baixe o app": vidro verde translúcido, botão dourado de vidro */
+.inst-hero{
+  background:radial-gradient(80% 130% at 100% 0%,rgba(240,177,58,.42),transparent 62%),linear-gradient(150deg,rgba(35,151,106,.72),rgba(23,107,74,.62) 55%,rgba(14,74,54,.7))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.08);
+  backdrop-filter:blur(16px) saturate(200%) brightness(1.08);
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.8),inset 0 -2px 5px rgba(255,255,255,.22),inset 0 0 30px rgba(255,255,255,.12),0 16px 36px rgba(14,74,54,.38)!important;
+}
+.inst-hero button{
+  background:linear-gradient(160deg,rgba(255,225,150,.92),rgba(240,177,58,.78))!important;
+  -webkit-backdrop-filter:blur(8px) saturate(190%);backdrop-filter:blur(8px) saturate(190%);
+  border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -2px 4px rgba(160,100,0,.28),0 8px 18px rgba(4,30,20,.35)!important;
+}
+
+/* Pílulas, abas, atalhos e botões secundários: vidro leve */
+.pill,.hero .tile,.hero .tile+.tile,.hero .tile.warm,.ap button,.tabs button:not([aria-selected="true"]),#cjgo,.shr,.chips button,.sh button,.svc-cta a.alt,.qsa a.o{
+  background:var(--lg4-surface-soft)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(195%) brightness(1.07);
+  backdrop-filter:blur(12px) saturate(195%) brightness(1.07);
+  border:1px solid var(--lg4-line)!important;
+  box-shadow:var(--lg4-rim),0 8px 20px rgba(10,45,32,.14)!important;
+  color:var(--ink)!important;
+}
+.tabs button[aria-selected="true"]{
+  background:linear-gradient(160deg,rgba(30,32,30,.88),rgba(18,18,18,.78))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+  border:1px solid rgba(255,255,255,.5)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.28)!important;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{
+  background:linear-gradient(160deg,rgba(245,248,245,.92),rgba(220,228,222,.82))!important;color:#101613!important}}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{
+  background:linear-gradient(160deg,rgba(245,248,245,.92),rgba(220,228,222,.82))!important;color:#101613!important}
+
+/* Botões principais e WhatsApp: vidro colorido, sem perder o destaque */
+.cta,.vbtn,.gold,.m.me,.cmp button,.qsa a:not(.o),.svc-cta a:not(.alt),.wa-float,.dk button.ask{
+  -webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.06);
+  backdrop-filter:blur(10px) saturate(200%) brightness(1.06);
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.85),inset 0 -2px 5px rgba(0,0,0,.18),inset 0 0 22px rgba(255,255,255,.14),0 12px 26px rgba(10,45,32,.3)!important;
+}
+.wa-float{background:linear-gradient(160deg,rgba(46,189,107,.82),rgba(18,140,75,.72))!important}
+
+/* Detalhes internos: prêmio, limites, campos, bolhas e ícones com vidro */
+.pz,.lim,.sr .dc,.ckm,.nb,.chk select,.chk input,.cmp input,.m.bot{
+  background:var(--lg4-surface-soft)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(185%);
+  backdrop-filter:blur(10px) saturate(185%);
+  border:1px solid var(--lg4-line)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 2px rgba(255,255,255,.2)!important;
+}
+.nb.h,.ckm.win{background:linear-gradient(160deg,rgba(46,189,107,.85),rgba(23,107,74,.75))!important;color:#fff!important}
+.b,.gi,.qc,.mc{
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -2px 4px rgba(0,0,0,.22),0 4px 10px rgba(10,45,32,.22)!important;
+}
+.brand svg{
+  background:linear-gradient(150deg,rgba(46,189,107,.75),rgba(19,154,85,.6))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(200%);backdrop-filter:blur(10px) saturate(200%);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.8),0 10px 24px rgba(10,45,32,.28);
+}
+
+/* Cartões-imagem (Virada/Quina/resultados): só borda de luz e reflexo */
+.qf.vz,#qtg,.rc .cv{
+  border:1px solid rgba(255,255,255,.5)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -2px 6px rgba(255,255,255,.18),0 16px 36px rgba(10,45,32,.3)!important;
+}
+
+/* Folha de dúvidas e toast: vidro mais denso para ler por cima do site */
+.sheet{
+  background:var(--lg4-surface)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(200%) brightness(1.05)!important;
+  backdrop-filter:blur(20px) saturate(200%) brightness(1.05)!important;
+  border:1px solid var(--lg4-line)!important;
+  box-shadow:var(--lg4-rim),0 -18px 50px rgba(4,24,16,.35)!important;
+}
+
+/* PC: barra lateral e mini-player acompanham o mesmo vidro */
+@media(min-width:800px){
+  .dk{
+    background:var(--lg4-surface)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(195%) brightness(1.06)!important;
+    backdrop-filter:blur(18px) saturate(195%) brightness(1.06)!important;
+    border:1px solid var(--lg4-line)!important;
+    box-shadow:var(--lg4-rim),var(--lg4-shadow)!important;
+  }
+  .dk .pl button.on{background:var(--lg4-surface-soft)!important;border:1px solid var(--lg4-line);box-shadow:inset 0 1px 1px rgba(255,255,255,.8)!important}
+}
+
+/* Sem suporte a backdrop-filter: superfície quase sólida, texto legível */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.ban,.mk,.chk,.tool,.sr,.hrs,.qs,.hol p,.lem button,.qf,.stale,.lkw,.pill,.hero .tile,.ap button,.tabs button,.shr,.chips button,.pz,.lim,.chk select,.chk input,.cmp input,.m.bot,.sheet{
+    background:color-mix(in srgb,var(--sf,#fff) 94%,transparent)!important}
+  .inst-hero{background:linear-gradient(150deg,#23976a,#176b4a 55%,#0e4a36)!important}
+}
+/* Quem pediu menos transparência: vidro vira superfície sólida */
+@media (prefers-reduced-transparency:reduce){
+  .card,.ban,.mk,.chk,.tool,.sr,.hrs,.qs,.hol p,.lem button,.qf,.stale,.lkw,.pill,.hero .tile,.ap button,.tabs button,.shr,.chips button,.pz,.lim,.chk select,.chk input,.cmp input,.m.bot,.sheet,.dk,.inst-hero{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .card,.ban,.mk,.chk,.tool,.sr,.hrs,.qs,.hol p,.lem button,.qf,.stale,.lkw,.pill,.hero .tile,.ap button,.tabs button,.shr,.chips button,.pz,.lim,.chk select,.chk input,.cmp input,.m.bot,.sheet,.dk{
+    background:var(--sf,#fff)!important}
+  .inst-hero{background:linear-gradient(150deg,#23976a,#176b4a 55%,#0e4a36)!important}
+  .card::after,.ban::after,.mk::after,.chk::after,.tool::after,.sr::after,.hrs::after,.qs::after,.inst-hero::after{display:none!important}
+}
 </style>
 </head>
 <body>
