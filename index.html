@@ -755,8 +755,8 @@ const L={nome:'Lotérica M. Silva',endereco:'Praça Augusto Mozzet, 886, Centro,
  ],
  // faixa de feriado / horário especial: aparece de "de" até "ate" (inclusive) e some sozinha
  feriados:[
-  {nome:'Natal',de:'2026-12-21',ate:'2026-12-26',texto:'Em 24 e 25/12 o horário de atendimento pode ser diferente. Confirme pelo WhatsApp antes de vir.'},
-  {nome:'Semana da Virada',de:'2026-12-28',ate:'2027-01-02',texto:'Em 31/12 e 1º/01 o horário da lotérica pode mudar. Confirme pelo WhatsApp antes de vir.'}
+  {nome:'Natal',de:'2026-12-21',ate:'2026-12-26',texto:'Dia 24/12 abrimos em horário normal. Dia 25/12 estaremos fechados.'},
+  {nome:'Semana da Virada',de:'2026-12-28',ate:'2027-01-02',texto:'Dia 31/12 abrimos em horário normal. Dia 1º/01 estaremos fechados.'}
  ],
  destaqueMin:50, // prêmio, em milhões, a partir do qual aparece o selo "acumulada" no topo
  avaliacao:'', // link direto das avaliações do Google (se vazio, usa o link do mapa)
@@ -921,14 +921,16 @@ const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const toMin=s=>{const p=s.split(':');return +p[0]*60+ +p[1]};
 const hm=s=>{const p=s.split(':');return p[1]==='00'?(+p[0])+'h':(+p[0])+'h'+p[1]};
 function agora(){const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour')%24)*60+ +g('minute')}}
-function status(){const{d,m}=agora();
- for(const r of HR[d]){if(m>=toMin(r[0])&&m<toMin(r[1]))return{on:1,t:'Aberto agora, fecha às '+hm(r[1])}}
- for(let k=0;k<8;k++){const dd=(d+k)%7;for(const r of HR[dd]){if(k>0||toMin(r[0])>m){const q=k===0?'hoje':k===1?'amanhã':DIAS[dd];return{on:0,t:'Fechado, abre '+q+' às '+hm(r[0])}}}}
+const FECH={'2026-12-25':1,'2027-01-01':1};
+function dataStr(k){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(Date.now()+(k||0)*864e5))}
+function status(){const{d,m}=agora();const hojeFech=FECH[dataStr(0)];
+ if(!hojeFech)for(const r of HR[d]){if(m>=toMin(r[0])&&m<toMin(r[1]))return{on:1,t:'Aberto agora, fecha às '+hm(r[1])}}
+ for(let k=0;k<8;k++){if(FECH[dataStr(k)])continue;const dd=(d+k)%7;for(const r of HR[dd]){if(k>0||toMin(r[0])>m){const q=k===0?'hoje':k===1?'amanhã':DIAS[dd];return{on:0,t:'Fechado, abre '+q+' às '+hm(r[0])}}}}
  return{on:0,t:'Fechado agora'}}
 function renderHorario(){const{d}=agora();const s=status();
  document.getElementById('stt').textContent=s.t;document.querySelector('.dot').classList.toggle('off',!s.on);
  const rows=[['Segunda a sexta','07:30–12:00 e 14:30–18:00',d>=1&&d<=5],['Sábado','08:00–13:00 e 15:00–18:00',d===6],['Domingo','Fechado',d===0]];
- document.getElementById('hrs').innerHTML=rows.map(r=>`<div class="hr${r[2]?' now':''}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'<p class="hint">Em feriados o horário pode mudar. Confirme pelo WhatsApp.</p>'}
+ document.getElementById('hrs').innerHTML=rows.map(r=>`<div class="hr${r[2]?' now':''}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'<p class="hint">24 e 31/12: horário normal. 25/12 e 1º/01: fechado.</p>'}
 renderHorario();setInterval(renderHorario,30000);
 document.getElementById('st').addEventListener('click',()=>(window.goTab&&goTab('abt'),document.getElementById('hrs')).scrollIntoView({behavior:'smooth',block:'center'}));
 function RM(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}
