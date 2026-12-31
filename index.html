@@ -744,7 +744,7 @@ const L={nome:'Lotérica M. Silva',endereco:'Praça Augusto Mozzet, 886, Centro,
  bolao:'https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/14116', // bolões e cotas da lotérica no site da Caixa
  site:'https://lotericamsilva.com.br/', // link público do site (vai junto no botão Compartilhar)
 
- atualizado:'29/12/2026', // mude só esta linha a cada atualização
+ atualizado:'30/12/2026', // mude só esta linha a cada atualização
  // cada aviso some sozinho depois da data "ate" (horário de Brasília)
  avisos:[
   {t:'Domingo (13/12), às 11h: Mega-Sena (R$ 12 milhões), Quina (R$ 14 milhões), Lotofácil (R$ 2 milhões), Timemania (R$ 35,5 milhões) e Dia de Sorte (R$ 900 mil).',ate:'2026-12-13T12:00:00-03:00'},
@@ -772,6 +772,13 @@ const L={nome:'Lotérica M. Silva',endereco:'Praça Augusto Mozzet, 886, Centro,
  ]};
 // RESULTADOS: o mais novo primeiro. (d = dia, h = hora, b = números, l/v = linha do prêmio, nx = próximo sorteio)
 const R=[
+  {n:'Lotofácil',c:3867,d:'30/12',h:'21h',b:[[1,2,3,7,8,9,11,12,13,15,18,21,22,24,25]],l:'2 ganhadores (15 acertos)',v:'R$ 778 mil cada',nx:'Segunda, 04/01/2027, às 21h',at:'2027-01-04T22:00:00-03:00'},
+ {n:'Quina',c:7199,d:'30/12',h:'21h',b:[[10,41,58,67,68]],l:'Acumulou · próximo prêmio',v:'R$ 11,1 milhões',nx:'Segunda, 04/01/2027, às 21h',at:'2027-01-04T22:00:00-03:00'},
+ {n:'Dia de Sorte',c:1385,d:'30/12',h:'21h',b:[[4,5,11,14,15,22,25]],ex:'Mês da Sorte: julho',l:'Acumulou · próximo prêmio',v:'R$ 350 mil',nx:'Segunda, 04/01/2027, às 21h',at:'2027-01-04T22:00:00-03:00'},
+ {n:'Dupla Sena',c:3050,d:'30/12',h:'21h',b:[[12,23,27,34,47,48],[4,5,15,33,38,49]],lb:['1º sorteio','2º sorteio'],l:'Acumulou · próximo prêmio',v:'R$ 1,5 milhão',nx:'Segunda, 04/01/2027, às 21h',at:'2027-01-04T22:00:00-03:00'},
+ {n:'Lotomania',c:3017,d:'30/12',h:'21h',b:[[4,6,9,16,19,23,24,29,31,36,41,42,43,54,62,63,70,92,97,99]],l:'1 ganhador (20 acertos)',v:'R$ 9,04 milhões',nx:'Segunda, 04/01/2027, às 21h',at:'2027-01-04T22:00:00-03:00'},
+ {n:'Super Sete',c:940,d:'30/12',h:'21h',b:[[1,6,5,0,6,0,1]],ex:'Dígitos das colunas 1 a 7',raw:1,l:'Acumulou · próximo prêmio',v:'R$ 2,2 milhões',nx:'Segunda, 04/01/2027, às 21h',at:'2027-01-04T22:00:00-03:00'},
+ {n:'+Milionária',c:420,d:'30/12',h:'21h',b:[[15,19,22,24,29,30]],ex:'Trevos: 1 e 5',l:'Acumulou · próximo prêmio',v:'R$ 133 milhões',nx:'Quarta, 06/01/2027, às 21h',at:'2027-01-06T22:00:00-03:00'},
   {n:'Lotofácil',c:3866,d:'29/12',h:'21h',b:[[1,2,5,7,9,12,13,14,15,16,20,22,23,24,25]],l:'2 ganhadores (15 acertos)',v:'R$ 736,8 mil cada',nx:'Quarta, 30/12, às 21h',at:'2026-12-30T22:00:00-03:00'},
  {n:'Quina',c:7198,d:'29/12',h:'21h',b:[[14,21,24,66,74]],l:'Acumulou · próximo prêmio',v:'R$ 9,8 milhões',nx:'Quarta, 30/12, às 21h',at:'2026-12-30T22:00:00-03:00'},
  {n:'Dia de Sorte',c:1384,d:'29/12',h:'21h',b:[[8,9,11,25,27,29,30]],ex:'Mês da Sorte: agosto',l:'1 ganhador (7 acertos)',v:'R$ 2,81 milhões',nx:'Quarta, 30/12, às 21h',at:'2026-12-30T22:00:00-03:00'},
